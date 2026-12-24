@@ -109,7 +109,7 @@ body.light .header{
   display:grid;
   grid-template-columns:1.2fr .8fr;
   gap:1.75rem;
-  align-items:start;
+  align-items:stretch;
 }
 
 .kicker,
@@ -202,11 +202,19 @@ h3{
   border:1px solid var(--border);
   border-radius:1rem;
   overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* the photo shrinks or grows so the card ends level with the text beside it */
+.featured-image{
+  flex:1 1 0;
+  min-height:120px;
 }
 
 .featured-image img{
   width:100%;
-  max-height:260px;
+  height:100%;
   object-fit:cover;
   display:block;
 }
@@ -387,6 +395,11 @@ h3{
 
   .hero-grid{
     grid-template-columns:1fr;
+  }
+
+  .featured-image{
+    flex:none;
+    height:220px;
   }
 
   .project-grid{
